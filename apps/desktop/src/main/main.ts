@@ -91,7 +91,18 @@ function registerIpc() {
   });
   ipcMain.handle(IPC.audioStart, async (event, sourceId: unknown) => {
     if (typeof sourceId !== "string") throw new Error("sourceId must be a string");
-    const { id, mode } = await startAudio(event.sender, sourceId);
+    const { id, mode } = await startAudio(event.sender, sourceId, async (labels) => {
+      const owner = mainWindow;
+      if (!owner || owner.isDestroyed() || owner.webContents !== event.sender) return -1;
+      const strings = mainStrings();
+      const { response } = await dialog.showMessageBox(owner, {
+        message: labels.length ? strings.chooseAudio : strings.noAudio,
+        buttons: [strings.videoOnly, ...labels.map((name, index) => `${index + 1}. ${name}`)],
+        cancelId: 0,
+        defaultId: 0,
+      });
+      return response - 1;
+    });
     console.log("System audio:", mode.kind, "pid" in mode ? mode.pid : "");
     log.info("audio", "System audio started", { mode: mode.kind });
     return id;
@@ -210,7 +221,7 @@ function createWindow() {
         `--relay-version=${app.getVersion()}`,
         `--relay-instance=${instanceNumber}`,
         `--relay-audio=${isAudioAvailable() ? "1" : "0"}`,
-        `--relay-mixes-audio=${process.platform === "linux" ? "1" : "0"}`,
+        `--relay-audio-picker=${process.platform === "linux" ? "1" : "0"}`,
         `--relay-shell-hover=${isWindows ? "1" : "0"}`,
         `--relay-system-picker=${systemPicker ? "1" : "0"}`,
         `--relay-updates=${isWindows && app.isPackaged ? "1" : "0"}`,

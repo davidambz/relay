@@ -167,7 +167,7 @@ export function GoLiveDialog({ onClose, onStarted, mode = "start", audio: fixedA
           {canSendAudio && !switching && (
             <Toggle
               label={t.quality.audioLabel}
-              description={platform.capabilities.mixesAllAudio ? t.quality.mixDescription : t.quality.audioDescription}
+              description={platform.capabilities.audioPicker ? t.quality.pickerDescription : t.quality.audioDescription}
               checked={audio}
               onChange={setAudio}
             />

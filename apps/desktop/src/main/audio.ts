@@ -29,8 +29,8 @@ let nextCaptureId = 1;
  * capture that renderer already had (switching sources mid-broadcast).
  * Resolves with the capture's id, for stopAudio.
  */
-export async function startAudio(contents: WebContents, sourceId: string): Promise<{ id: number; mode: AudioMode }> {
-  const input = await backend.start(sourceId);
+export async function startAudio(contents: WebContents, sourceId: string, choose: (labels: string[]) => Promise<number>): Promise<{ id: number; mode: AudioMode }> {
+  const input = await backend.start(sourceId, choose);
   if (contents.isDestroyed()) {
     input.stop();
     throw new Error("Audio client closed");

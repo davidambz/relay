@@ -53,7 +53,7 @@ export const en: Strings = {
     fps30Hint: "Text and code",
     applyFailed: "Couldn't apply that quality to this source.",
     audioLabel: "Send sound",
-    mixDescription: "Shares all sound from your default output, including Discord and other apps, even when sharing one window.",
+    pickerDescription: "Start playback first, then choose one audio stream. Avoid streams that also contain your call.",
     audioDescription: "A window sends only its app's sound. A monitor sends everything except Discord.",
   },
   dialog: {

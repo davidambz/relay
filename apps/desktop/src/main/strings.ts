@@ -8,6 +8,9 @@ import { resolveSupportedLocale } from "@relay/core";
 // system language like the UI. The UI's own strings live in packages/ui.
 
 interface MainStrings {
+  chooseAudio: string;
+  noAudio: string;
+  videoOnly: string;
   chooseSource: string;
   cancel: string;
   trayOpen: string;
@@ -21,6 +24,9 @@ interface MainStrings {
 
 const STRINGS: Record<"en" | "pt-BR", MainStrings> = {
   en: {
+    chooseAudio: "Which audio stream do you want to share?",
+    noAudio: "No playback streams found. Start playback before sharing sound.",
+    videoOnly: "Video only",
     chooseSource: "Which screen or window do you want to share?",
     cancel: "Cancel",
     trayOpen: "Open Relay",
@@ -32,6 +38,9 @@ const STRINGS: Record<"en" | "pt-BR", MainStrings> = {
     hintBody: "It stays here in the notification area. To close it for good, right-click the icon and choose Quit.",
   },
   "pt-BR": {
+    chooseAudio: "Qual fonte de áudio você quer compartilhar?",
+    noAudio: "Nenhuma fonte de áudio disponível. Inicie a reprodução antes de transmitir som.",
+    videoOnly: "Somente vídeo",
     chooseSource: "Qual tela ou janela você quer compartilhar?",
     cancel: "Cancelar",
     trayOpen: "Abrir o Relay",

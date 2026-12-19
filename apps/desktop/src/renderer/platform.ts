@@ -20,7 +20,7 @@ export function createDesktopPlatform(api: RelayDesktopApi = window.relay): Plat
       host: true,
       systemPicker: api.systemPicker,
       systemAudio: api.audioAvailable,
-      mixesAllAudio: api.mixesAllAudio,
+      audioPicker: api.audioPicker,
       floating: "window",
       selfUpdate: api.canUpdate,
     },

@@ -3,7 +3,7 @@
 
 import type { ChildProcessWithoutNullStreams } from "node:child_process";
 
-export type AudioMode = { kind: "include"; pid: number } | { kind: "exclude"; pid: number } | { kind: "system" };
+export type AudioMode = { kind: "include"; pid: number } | { kind: "exclude"; pid: number } | { kind: "system" } | { kind: "stream" };
 
 /** Each backend supplies interleaved stereo float32 PCM at 48 kHz. */
 export interface AudioInput {
@@ -14,5 +14,5 @@ export interface AudioInput {
 
 export interface AudioBackend {
   available(): boolean;
-  start(sourceId: string): Promise<AudioInput>;
+  start(sourceId: string, choose: (labels: string[]) => Promise<number>): Promise<AudioInput>;
 }

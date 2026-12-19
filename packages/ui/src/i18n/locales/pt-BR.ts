@@ -53,7 +53,7 @@ export const ptBR: Strings = {
     fps30Hint: "Texto e código",
     applyFailed: "Não foi possível aplicar essa qualidade nessa fonte.",
     audioLabel: "Transmitir som",
-    mixDescription: "Transmite todo o áudio da saída padrão, incluindo o Discord e outros aplicativos, mesmo ao compartilhar uma única janela.",
+    pickerDescription: "Inicie a reprodução e escolha uma fonte de áudio. Evite fontes que também incluam a chamada.",
     audioDescription: "Uma janela manda só o som do próprio programa. Um monitor manda tudo, menos o Discord.",
   },
   dialog: {

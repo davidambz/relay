@@ -54,7 +54,7 @@ export interface Strings {
     fps30Hint: string;
     applyFailed: string;
     audioLabel: string;
-    mixDescription: string;
+    pickerDescription: string;
     audioDescription: string;
   };
   dialog: {

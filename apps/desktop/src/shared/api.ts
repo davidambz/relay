@@ -15,8 +15,8 @@ export interface InstanceInfo {
 export interface RelayDesktopApi {
   appVersion: string;
   instance: InstanceInfo;
-  /** Output includes other applications and calls. */
-  mixesAllAudio: boolean;
+  /** Users select an individual playback stream. */
+  audioPicker: boolean;
   /** A system audio backend is installed. */
   audioAvailable: boolean;
   /**

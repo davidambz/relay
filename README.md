@@ -58,9 +58,9 @@ The AppImage bundles Electron and the app resources. On Arch or CachyOS with KDE
 
 Choose **Enter code** to watch a Windows host using the same six-character codes and signaling settings. On Wayland, choose **Go live**, set quality, then confirm and select a screen or window in the desktop portal. On X11, select a thumbnail before confirming quality.
 
-**Send sound** is off for each new Linux broadcast. With `parec` (from `libpulse` on Arch) on your PATH and `pipewire-pulse` installed, enable it to share all sound from the default output, including voice calls and notifications, even for window shares. If the output monitor is unavailable, Relay continues with video alone.
+**Send sound** is off for each new Linux broadcast. With PipeWire, WirePlumber, `pw-dump` and `pw-record`, start playing audio, enable sound, then choose one playback stream after picking the screen or window. Relay hides recognized Discord and communication streams. If a browser combines your call and media into one stream, use separate apps. Relay never requests the whole output. If the stream stops, pick the source again to restore audio.
 
-Per-app sound filtering, the tray, fullscreen-game detection and installer updates are Windows-only. Closing the Linux window quits Relay. Download a new AppImage to update. No Windows native helpers are required.
+Automatic window-to-audio matching, the tray, fullscreen-game detection and installer updates are Windows-only. Closing the Linux window quits Relay. Download a new AppImage to update. No Windows native helpers are required.
 
 ## Installing
 

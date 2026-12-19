@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { PassThrough } from "node:stream";
 import { afterEach, expect, it, vi } from "vitest";
-import { findParec, waitForPcm } from "./audio.linux";
+import { findTool, playbackStreams, waitForPcm } from "./audio.linux";
 
 function capture() {
   const child = Object.assign(new EventEmitter(), { stdout: new PassThrough() });
@@ -45,17 +45,30 @@ it("rejects early exit with no audio", async () => {
   expect(child.stdout.listenerCount("readable")).toBe(0);
 });
 
-it.runIf(process.platform === "linux")("finds executable parec on PATH and skips non-executable files", () => {
+it.runIf(process.platform === "linux")("finds executable pw-record on PATH and skips non-executable files", () => {
   const dir = mkdtempSync(path.join(tmpdir(), "relay-path-"));
   try {
     const bin = path.join(dir, "bin");
     mkdirSync(bin);
-    writeFileSync(path.join(dir, "parec"), "", { mode: 0o644 });
-    expect(findParec(dir)).toBeUndefined();
-    const exe = path.join(bin, "parec");
+    writeFileSync(path.join(dir, "pw-record"), "", { mode: 0o644 });
+    expect(findTool("pw-record", dir)).toBeUndefined();
+    const exe = path.join(bin, "pw-record");
     writeFileSync(exe, "", { mode: 0o755 });
-    expect(findParec([dir, bin].join(path.delimiter))).toBe(exe);
+    expect(findTool("pw-record", [dir, bin].join(path.delimiter))).toBe(exe);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+it("offers only individual playback streams and filters voice calls", () => {
+  const node = (app: string, props = {}) => ({
+    type: "PipeWire:Interface:Node",
+    info: { props: { "media.class": "Stream/Output/Audio", "object.serial": 53, "application.name": app, ...props } },
+  });
+  expect(playbackStreams([
+    node("Game"), node("Discord Canary"), node("Vesktop"), node("Browser", { "media.name": "Discord" }),
+    node("App", { "application.process.binary": "discordptb" }), node("Call", { "media.role": "Communication" }),
+    node("Speaker", { "media.class": "Audio/Sink" }), node("Mic", { "media.class": "Audio/Source" }),
+    node("Invalid", { "object.serial": 0 }),
+  ])).toEqual([{ serial: "53", label: "Game" }]);
 });

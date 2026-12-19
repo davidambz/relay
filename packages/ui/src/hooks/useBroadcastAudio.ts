@@ -6,10 +6,10 @@ import { usePlatform } from "../platform/PlatformContext";
 
 const KEY = "broadcast.audio";
 
-/** Only remember the preference when the backend can filter voice chat. */
+/** A playback stream must be chosen afresh for each broadcast. */
 export function useBroadcastAudio(): [boolean, (enabled: boolean) => void] {
   const { storage, capabilities } = usePlatform();
-  const optIn = capabilities.mixesAllAudio;
+  const optIn = capabilities.audioPicker;
   const [enabled, setEnabledState] = useState(!optIn);
 
   useEffect(() => {

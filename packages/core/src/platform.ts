@@ -31,7 +31,7 @@ export type ContentHint = "detail" | "motion";
 
 export interface CaptureOptions {
   contentHint: ContentHint;
-  /** Attach output audio if supported. Check mixesAllAudio for voice chat inclusion. */
+  /** Attach output audio if supported. The platform may prompt for a playback stream. */
   audio?: boolean;
   frameRate?: { ideal: number; max: number };
 }
@@ -41,8 +41,8 @@ export interface PlatformCapabilities {
   host: boolean;
   /** The desktop prompts for a source during capture instead of listing thumbnails. */
   systemPicker?: boolean;
-  /** Output mix includes voice chat and other apps, even for window capture. */
-  mixesAllAudio?: boolean;
+  /** The platform asks which playback stream to share. */
+  audioPicker?: boolean;
   /** Can attach an output audio track to a broadcast. */
   systemAudio: boolean;
   /** How the viewer's mini player is provided. */

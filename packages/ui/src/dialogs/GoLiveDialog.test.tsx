@@ -80,14 +80,14 @@ describe("GoLiveDialog", () => {
     expect(captureSource).toHaveBeenLastCalledWith("screen:1:0", expect.objectContaining({ audio: true }));
   });
 
-  it("requires a fresh opt-in for unfiltered output audio", async () => {
+  it("requires a fresh opt-in for selecting a playback stream", async () => {
     const user = userEvent.setup();
     const { captureSource } = renderDialog({
-      capabilities: { ...withAudio.capabilities, systemPicker: true, mixesAllAudio: true },
+      capabilities: { ...withAudio.capabilities, systemPicker: true, audioPicker: true },
     });
     const sound = screen.getByRole("switch", { name: /Send sound/ });
     expect(sound).not.toBeChecked();
-    expect(screen.getByText(/including Discord/)).toBeInTheDocument();
+    expect(screen.getByText(/choose one audio stream/)).toBeInTheDocument();
     await user.click(sound);
     await user.click(screen.getByRole("button", { name: "Go live" }));
     expect(captureSource).toHaveBeenCalledWith(SYSTEM_PICKER_ID, expect.objectContaining({ audio: true }));

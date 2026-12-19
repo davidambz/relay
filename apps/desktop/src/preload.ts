@@ -15,7 +15,7 @@ function argValue(name: string): string | undefined {
 const api: RelayDesktopApi = {
   appVersion: argValue("version") ?? "0.0.0",
   instance: { number: Number(argValue("instance") ?? "1") },
-  mixesAllAudio: argValue("mixes-audio") === "1",
+  audioPicker: argValue("audio-picker") === "1",
   shellTracksHover: argValue("shell-hover") === "1",
   audioAvailable: argValue("audio") === "1",
   audioStart: (sourceId) => ipcRenderer.invoke(IPC.audioStart, sourceId),
